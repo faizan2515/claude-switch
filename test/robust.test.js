@@ -3,6 +3,7 @@ const { test } = require('node:test');
 const A = require('node:assert');
 const fs = require('fs'), os = require('os'), path = require('path');
 const { spawn, spawnSync } = require('child_process');
+const { once } = require('events');
 const { Core, pathKey } = require('../out/core.js');
 
 const mk = () => { const h = fs.mkdtempSync(path.join(os.tmpdir(), 'cs-')); fs.mkdirSync(path.join(h, '.claude')); return h; };
@@ -45,9 +46,12 @@ test('uninstall leaves an account alone while another window uses it', () => {
   try { A.deepEqual(c.detachAll(), []); A.ok(isLink(dir + '/projects')); } finally { p.kill(); }
 });
 
-test('an account open in another idle window cannot be removed; a stale mark does not block', () => {
+test('an account open in another idle window cannot be removed; a stale mark does not block', async () => {
   const { h, c, a, dir } = setup(); let p = otherWindow(h, a.id);
-  try { A.throws(() => c.removeAccount(a.id, true), /another VS Code window/); A.ok(fs.existsSync(dir)); } finally { p.kill(); }
+  try { A.throws(() => c.removeAccount(a.id, true), /another VS Code window/); A.ok(fs.existsSync(dir)); } finally {
+    // Outside Windows a killed child still counts as running until Node has handled its exit.
+    const gone = once(p, 'exit'); p.kill(); await gone;
+  }
   p = otherWindow(h, a.id, 600);
   try { c.removeAccount(a.id, true); A.ok(!fs.existsSync(dir)); } finally { p.kill(); }
 });
