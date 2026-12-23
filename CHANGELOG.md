@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.1
+
+- README: added a demo image and the folder paths for Mac and Linux.
+- Automated tests now also run on Mac and Linux. The extension itself has not changed.
+
 ## 1.0.0
 
 First public release.

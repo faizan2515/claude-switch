@@ -2,7 +2,7 @@
   "name": "claude-switch-shared-chats",
   "displayName": "Claude Switch: switch accounts, keep the chat",
   "description": "One Claude account per window, one shared chat history. Unofficial companion for the Claude Code extension.",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "publisher": "faizan2515",
   "license": "MIT",
   "author": {
