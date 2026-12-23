@@ -4,7 +4,11 @@ One Claude account per VS Code window, one shared chat history. Switch accounts 
 
 Unofficial. Not made or endorsed by Anthropic. Claude is a trademark of Anthropic. It works alongside the official Claude Code extension, which must be installed.
 
-## Install on Windows
+![The Claude Switch menu in VS Code, listing two example accounts and the actions for them](media/demo.png)
+
+## Install
+
+Tested on Windows. Mac and Linux should work, but nobody has tried them with real sign-ins yet. If something breaks, please [open an issue](https://github.com/faizan2515/claude-switch/issues).
 
 1. In VS Code open Extensions, search for **Claude Switch: switch accounts, keep the chat** and install it. Or download the `.vsix` from [Releases](https://github.com/faizan2515/claude-switch/releases) and run **Extensions: Install from VSIX...**.
 2. Reload the window.
@@ -33,21 +37,23 @@ Type `/status` in the Claude panel to confirm the account.
 
 ## Where things are
 
-| Path                                           | What                                      |
-| ---------------------------------------------- | ----------------------------------------- |
-| `%USERPROFILE%\.claude`                        | Main account and all shared chats         |
-| `%USERPROFILE%\.claude-accounts\<name>`        | Each extra account's sign-in and settings |
-| `%USERPROFILE%\.claude-accounts\accounts.json` | Account list and which project uses which |
+| What                                      | Windows                                        | Mac and Linux                     |
+| ----------------------------------------- | ---------------------------------------------- | --------------------------------- |
+| Main account and all shared chats         | `%USERPROFILE%\.claude`                        | `~/.claude`                       |
+| Each extra account's sign-in and settings | `%USERPROFILE%\.claude-accounts\<name>`        | `~/.claude-accounts/<name>`       |
+| Account list and which project uses which | `%USERPROFILE%\.claude-accounts\accounts.json` | `~/.claude-accounts/accounts.json` |
+
+On a Mac, Claude Code keeps sign-ins in the Keychain instead of these folders.
 
 To delete an account, use **Remove account**. Do not delete its folder with other tools, because some of them follow links into your shared chats.
 
 ## If you uninstall or disable it
 
 - Every window goes back to your **Main** account the next time it reloads. Quit VS Code fully if a window still shows another account.
-- Shared chats stay in `%USERPROFILE%\.claude` and keep working.
+- Shared chats stay in the main `.claude` folder and keep working.
 - **Locks stop working**, because nothing is left to enforce them. A locked project opens with Main.
 - After an uninstall and a restart or two, VS Code runs a small script that removes the links to your shared chats. It deletes no sign-ins, settings or chats. Installing again puts the links back. Disabling does not run it.
-- Sign-ins and the chats of accounts with separate history stay in `%USERPROFILE%\.claude-accounts`. To delete a sign-in, use **Remove account** before you uninstall.
+- Sign-ins and the chats of accounts with separate history stay in the `.claude-accounts` folder. To delete a sign-in, use **Remove account** before you uninstall.
 
 ## When something goes wrong
 

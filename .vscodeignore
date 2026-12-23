@@ -10,3 +10,4 @@ media/icon.svg
 .gitignore
 .gitattributes
 *.vsix
+media/demo.png
