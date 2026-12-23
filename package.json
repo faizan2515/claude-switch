@@ -1,0 +1,166 @@
+{
+  "name": "claude-switch-shared-chats",
+  "displayName": "Claude Switch: switch accounts, keep the chat",
+  "description": "One Claude account per window, one shared chat history. Unofficial companion for the Claude Code extension.",
+  "version": "1.0.0",
+  "publisher": "faizan2515",
+  "license": "MIT",
+  "author": {
+    "name": "Faizan Raza",
+    "url": "https://github.com/faizan2515"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/faizan2515/claude-switch.git"
+  },
+  "bugs": {
+    "url": "https://github.com/faizan2515/claude-switch/issues"
+  },
+  "homepage": "https://github.com/faizan2515/claude-switch#readme",
+  "keywords": [
+    "claude",
+    "claude code",
+    "account",
+    "multiple accounts",
+    "switch account"
+  ],
+  "icon": "media/icon.png",
+  "engines": {
+    "vscode": "^1.94.0"
+  },
+  "categories": [
+    "AI",
+    "Other"
+  ],
+  "extensionKind": [
+    "workspace"
+  ],
+  "activationEvents": [
+    "*",
+    "onWebviewPanel:claudeVSCodePanel",
+    "onView:claudeVSCodeSidebar",
+    "onView:claudeVSCodeSidebarSecondary",
+    "onView:claudeVSCodeSessionsList",
+    "onFileSystem:_claude_vscode_fs_right",
+    "onCommand:_claude-vscode.openFromWalkthrough",
+    "onCommand:claude-vscode.editor.open",
+    "onCommand:claude-vscode.editor.openLast",
+    "onCommand:claude-vscode.primaryEditor.open",
+    "onCommand:claude-vscode.window.open",
+    "onCommand:claude-vscode.sidebar.open",
+    "onCommand:claude-vscode.newConversation",
+    "onCommand:claude-vscode.reopenClosedSession",
+    "onCommand:claude-vscode.terminal.open"
+  ],
+  "main": "./dist/extension.js",
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true
+    },
+    "virtualWorkspaces": false
+  },
+  "contributes": {
+    "commands": [
+      {
+        "command": "claudeswitch.menu",
+        "title": "Accounts Menu",
+        "category": "Claude Switch"
+      },
+      {
+        "command": "claudeswitch.switchTo",
+        "title": "Switch Account",
+        "category": "Claude Switch"
+      },
+      {
+        "command": "claudeswitch.addAccount",
+        "title": "Add Account",
+        "category": "Claude Switch"
+      },
+      {
+        "command": "claudeswitch.importAccount",
+        "title": "Use an Existing Claude Folder",
+        "category": "Claude Switch"
+      },
+      {
+        "command": "claudeswitch.addSeparateAccount",
+        "title": "Add Account with Separate Chats",
+        "category": "Claude Switch"
+      },
+      {
+        "command": "claudeswitch.removeAccount",
+        "title": "Remove Account",
+        "category": "Claude Switch"
+      },
+      {
+        "command": "claudeswitch.openFolderAs",
+        "title": "Open a Folder with Another Account",
+        "category": "Claude Switch"
+      },
+      {
+        "command": "claudeswitch.reopenLatestChat",
+        "title": "Reopen the Latest Chat",
+        "category": "Claude Switch"
+      },
+      {
+        "command": "claudeswitch.toggleLock",
+        "title": "Lock or Unlock This Project",
+        "category": "Claude Switch"
+      },
+      {
+        "command": "claudeswitch.setDefault",
+        "title": "Set the Default Account",
+        "category": "Claude Switch"
+      },
+      {
+        "command": "claudeswitch.copySettings",
+        "title": "Copy Settings from the Main Account",
+        "category": "Claude Switch"
+      },
+      {
+        "command": "claudeswitch.checkSetup",
+        "title": "Check Setup",
+        "category": "Claude Switch"
+      }
+    ],
+    "icons": {
+      "claude-switch-logo": {
+        "description": "Claude Switch",
+        "default": {
+          "fontPath": "media/status-icon.woff",
+          "fontCharacter": "\\E001"
+        }
+      }
+    },
+    "configuration": {
+      "title": "Claude Switch",
+      "properties": {
+        "claudeswitch.switchMethod": {
+          "type": "string",
+          "enum": [
+            "reloadWindow",
+            "restartExtensions"
+          ],
+          "enumDescriptions": [
+            "Reload the window. Claude Code restores its open chats after a reload.",
+            "Restart only the extensions. Faster, but a chat may need to be reopened."
+          ],
+          "default": "reloadWindow",
+          "description": "What happens when you switch accounts."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:uninstall": "node ./dist/uninstall",
+    "build": "tsc --noEmit && esbuild src/extension.ts --bundle --platform=node --format=cjs --target=node20 --external:vscode --outfile=dist/extension.js && esbuild src/uninstall.ts --bundle --platform=node --format=cjs --target=node20 --outfile=dist/uninstall.js",
+    "test": "esbuild src/core.ts --bundle --platform=node --format=cjs --outfile=out/core.js && esbuild src/uninstall.ts --bundle --platform=node --format=cjs --outfile=out/uninstall.js && node --test test/*.test.js",
+    "package": "npm run build && vsce package --no-dependencies --allow-star-activation"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/vscode": "1.94.0",
+    "@vscode/vsce": "^4.1.1",
+    "esbuild": "^0.25.0",
+    "typescript": "^5.6.0"
+  }
+}
